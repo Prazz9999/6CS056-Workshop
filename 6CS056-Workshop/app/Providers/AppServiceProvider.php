@@ -20,5 +20,9 @@ class AppServiceProvider extends ServiceProvider
             return $user->role === 'admin'
                 || $user->id === $course->user_id;
         });
+
+        Gate::define('delete-student', function (User $user) {
+            return $user->role === 'admin';
+        });
     }
 }

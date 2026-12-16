@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Gate;
 
 class StudentController extends Controller
 {
@@ -48,6 +49,8 @@ class StudentController extends Controller
 
     public function destroy(Student $student)
     {
+        Gate::authorize('delete-student');
+
         $student->delete();
 
         return redirect()
